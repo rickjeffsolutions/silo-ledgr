@@ -1,0 +1,98 @@
+# silo-ledgr .gitignore
+# started this file at like 11pm, its now 2am, dont judge the organization
+
+# node / build garbage
+node_modules/
+dist/
+build/
+.next/
+out/
+.cache/
+*.tsbuildinfo
+coverage/
+
+# env files — DO NOT COMMIT THESE EVER AGAIN
+# (looking at you, commit a3f9d11)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.json
+config.local.js
+
+# python junk if we ever go back to the etl scripts
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS garbage
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+# ненавижу эти файлы
+
+# IDE
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+~*
+
+# Dave's xlsx files — August 2025, sent to the WHOLE company list for some reason
+# they have actual bin readings in them so definitely not committing those
+# TODO: ask Dave to just use the portal like everyone else (#SILO-441)
+GrainInventory_BACKUP_Aug12.xlsx
+GrainInventory_BACKUP_Aug12_v2.xlsx
+GrainInventory_FINAL_USE_THIS_ONE_Aug14.xlsx
+
+# also just generally ignoring xlsx because why would we ever commit spreadsheets
+*.xlsx
+*.xls
+*.csv.bak
+
+# database
+*.sqlite
+*.sqlite3
+*.db
+dump.sql
+db_backup/
+
+# uploads / local grain reports
+uploads/
+tmp/
+temp/
+*.tmp
+
+# compiled reports (these get huge, 배포할 때 다시 빌드함)
+reports/generated/
+exports/
+
+# terraform state if we ever use it
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# certificates
+*.pem
+*.key
+*.crt
+*.p12
+
+# misc things I keep accidentally staging
+scratch.js
+scratch.py
+notes.txt
+todo_personal.md
+# TODO: make a proper ticket for the bin capacity rounding issue (affects 6-8 bu/ton margin??)
